@@ -2,20 +2,19 @@ import React, { useState } from "react";
 import "../styles/employee.css";
 import Table from "../components/Table";
 import { mockAppointments } from "../mock/appointment.mock";
+import { mockSchedules } from "../mock/schedule.mock";
 export default function Employees() {
   const [isHorarios, setIsHorarios] = useState(true);
 
   const handleToggle = () => {
     setIsHorarios((prev) => !prev);
   };
-  const horarios = [
-    // { id: 1, dia: "Lunes", cupos: 8 },
-    // { id: 2, dia: "Martes", cupos: 8 },
-    // { id: 3, dia: "Miércoles", cupos: 8 },
-    // { id: 4, dia: "Jueves", cupos: 8 },
-    // { id: 5, dia: "Viernes", cupos: 8 },
-    // { id: 6, dia: "Sábado", cupos: 5 },
-  ];
+  const formatoHora = (d: Date) =>
+    new Date(d).toLocaleTimeString("es-CR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
   const toggleClass = isHorarios ? "" : "back-toggle-citas";
   const activitySectionClass = isHorarios ? "schedule" : "appointment";
   return (
@@ -32,17 +31,37 @@ export default function Employees() {
         {activitySectionClass === "schedule" && (
           <div className="schedule-container">
             <h2>Horarios</h2>
-            {horarios.length === 0 && (
+            {mockSchedules.length === 0 && (
               <div className="advice">
                 <h2>No hay horarios disponibles</h2>
                 <button>Agregar horario</button>
               </div>
             )}
+            <Table
+              columns={[
+                {
+                  header: "Hora de entrada",
+                  key: "start_time",
+                  render: (row) => formatoHora(row.start_time),
+                },
+                {
+                  header: "Hora de salida",
+                  key: "end_time",
+                  render: (row) => formatoHora(row.end_time),
+                },
+              ]}
+              data={mockSchedules}
+              onAction={() => {
+                console.log("Horarios");
+              }}
+              rowKey={(row) => row.id}
+            />
           </div>
         )}
         {activitySectionClass === "appointment" && (
           <div className="appointment-container">
             <h2>Citas</h2>
+            {mockAppointments.length === 0 && <h2>No hay citas para hoy</h2>}
             <Table
               columns={[
                 { header: "Usuario", key: "id_user" },
