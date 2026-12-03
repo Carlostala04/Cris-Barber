@@ -2,11 +2,12 @@ import React, { useState } from "react";
 import Leave from "../assets/icons/arrow";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import "../styles/appoinment.css"; 
+import "../styles/appoinment.css";
 import { Link } from "react-router-dom";
 import Scissors from "../assets/icons/scissors";
 import BarberClippers from "../assets/icons/razor";
 import Modal from "../components/Modal";
+import FileInput from "../components/FileInput";
 
 interface AppointmentProps {
   onDateSelected: (date: Date | null) => void;
@@ -17,9 +18,9 @@ export default function Appointment({ onDateSelected }: AppointmentProps) {
   const handleModal = () => {
     setShowModal((prev) => !prev);
   };
-  const hanldeCloseModal = ()=>{
-    setShowModal(false)
-  }
+  const hanldeCloseModal = () => {
+    setShowModal(false);
+  };
   const servicios = [
     {
       nombre: "Corte clásico",
@@ -137,8 +138,15 @@ export default function Appointment({ onDateSelected }: AppointmentProps) {
             </select>
             <BarberClippers />
           </div>
+          <FileInput
+            label="Subir foto de referencia (opcional)"
+            multiple={true}
+            accept=".png, .jpg, .webp"
+          />
         </fieldset>
-        <button type="button" onClick={handleModal}>Agendar cita</button>
+        <button type="button" onClick={handleModal}>
+          Agendar cita
+        </button>
         {showModal && (
           <Modal
             message="Prueba de modal"
