@@ -69,8 +69,13 @@ export default function Employees() {
                 {
                   header: "Fecha",
                   render: (row) =>
-                    new Date(row.date).toLocaleDateString("es-CR"),
+                    new Date(row.date).toLocaleDateString("es-CR",{
+                      hour:"2-digit",
+                      minute:"2-digit",
+                      hour12:true
+                    }),
                 },
+                
                 { header: "Estado", key: "status" },
               ]}
               data={mockAppointments}
